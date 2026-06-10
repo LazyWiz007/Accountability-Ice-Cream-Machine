@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1A0A2E" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>The Accountability Ice Cream Machine 🍦</title>
+  <meta name="description" content="Click the ice cream machine, discover your flavor, and face the workout consequences. A playful way to stay accountable!" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Confetti Canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-logo">
+        <span class="logo-icon">🍦</span>
+        <h1 class="logo-text">The Accountability<br/><span class="logo-accent">Ice Cream Machine</span></h1>
+      </div>
+      <div class="session-stats">
+        <div class="stat-badge" id="session-counter">
+          <span class="stat-icon">🍨</span>
+          <span class="stat-label">Scoops Today</span>
+          <span class="stat-value" id="scoop-count">0</span>
+        </div>
+        <div class="stat-badge">
+          <span class="stat-icon">🔥</span>
+          <span class="stat-label">Total Cals</span>
+          <span class="stat-value" id="total-cals">0</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main content -->
+  <main class="main-content">
+
+    <!-- Machine Section -->
+    <section class="machine-section" aria-label="Ice Cream Machine">
+      <div class="machine-wrapper" style="width:100%;display:flex;justify-content:center;">
+
+        <!-- Arcade Machine Frame -->
+        <div class="arcade-machine" id="arcade-machine">
+          <div class="machine-top">
+            <div class="machine-marquee">
+              <span class="marquee-text">⚡ ACCOUNTABILITY MODE ACTIVATED ⚡ INSERT CRAVING ⚡ FACE CONSEQUENCES ⚡</span>
+            </div>
+            <div class="machine-screen">
+              <div class="screen-idle" id="screen-idle">
+                <div class="idle-emoji">🍦</div>
+                <p class="idle-text press-start">PRESS THE<br/>BIG BUTTON</p>
+                <p class="idle-sub">Your regrets await</p>
+              </div>
+              <div class="screen-result" id="screen-result" hidden>
+                <div class="result-flavor-emoji" id="result-emoji">🍦</div>
+                <div class="result-name" id="result-name">Vanilla Cone</div>
+                <div class="calorie-display" id="calorie-display">
+                  <span class="cal-label">CALORIES</span>
+                  <span class="cal-number led-text" id="cal-number">000</span>
+                </div>
+                <div class="funny-message" id="funny-message">"The machine believes in balance."</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- The Big Button -->
+          <div class="machine-button-area">
+            <button class="big-btn" id="dispense-btn" aria-label="Dispense Ice Cream">
+              <span class="btn-icon">🍦</span>
+              <span class="btn-label press-start">DISPENSE!</span>
+              <span class="btn-sub">Click to get your ice cream</span>
+            </button>
+            <div class="machine-slots">
+              <div class="slot"></div>
+              <div class="slot"></div>
+              <div class="slot"></div>
+            </div>
+          </div>
+
+          <div class="machine-base">
+            <div class="machine-legs">
+              <div class="leg"></div>
+              <div class="leg"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dispense Animation Overlay -->
+        <div class="dispense-animation" id="dispense-anim" hidden>
+          <div class="cone-drop" id="cone-drop"></div>
+        </div>
+      </div>
+
+      <p class="machine-tagline">Every scoop. Fully accounted for. 😈</p>
+    </section>
+
+    <!-- Results Panel -->
+    <section class="results-panel" id="results-panel" hidden aria-label="Ice Cream Results">
+      <div class="results-inner">
+
+        <!-- Ice Cream Card -->
+        <div class="ice-cream-card" id="ice-cream-card">
+          <div class="card-header">
+            <div class="card-emoji-big" id="card-emoji">🍦</div>
+            <div class="card-info">
+              <h2 class="card-flavor" id="card-flavor">Vanilla Cone</h2>
+              <div class="card-calories-row">
+                <span class="cal-chip" id="card-calories">220 cal</span>
+                <span class="cal-description" id="card-cal-desc">Light indulgence</span>
+              </div>
+            </div>
+          </div>
+          <p class="card-message" id="card-message">"The machine believes in balance."</p>
+        </div>
+
+        <!-- Workout Cards -->
+        <div class="workout-section" id="workout-section">
+          <h3 class="workout-title">
+            <span class="title-icon">💪</span>
+            To burn this off, try:
+          </h3>
+          <div class="workout-grid" id="workout-grid">
+            <!-- Dynamically inserted -->
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Warning Modal -->
+  <div class="modal-overlay" id="warning-modal" hidden role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-box">
+      <div class="modal-icon" id="modal-icon">⚠️</div>
+      <h2 class="modal-title" id="modal-title">Ice Cream Consumption Alert</h2>
+      <p class="modal-sub" id="modal-sub">You have requested multiple ice creams.</p>
+      <ul class="modal-list" id="modal-list">
+        <li>Excess sugar and calories can negatively impact long-term health.</li>
+        <li>Regular exercise and moderation are important.</li>
+        <li>The machine recommends drinking water before ordering another.</li>
+      </ul>
+      <p class="modal-extra" id="modal-extra"></p>
+      <div class="modal-buttons">
+        <button class="btn-more" id="btn-more">Give Me More Ice Cream 🍦</button>
+        <button class="btn-walk" id="btn-walk">Maybe I Should Walk First 🚶</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p>Made with 🍦 & 💪 | Your fitness tracker is watching</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
